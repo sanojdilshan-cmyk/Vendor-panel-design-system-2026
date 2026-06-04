@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organisms · Vendor Panel Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="atoms.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="organisms.css">
+<style>
+  .pg { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: stretch; }
+  .pg-stage { display: grid; place-items: center; min-height: 200px; padding: 32px; background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); background-image: radial-gradient(var(--color-gray-200) 1px, transparent 1px); background-size: 18px 18px; }
+  .pg-ctrls { display: flex; flex-direction: column; gap: 16px; padding: 22px; background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); }
+  .pg-ctrl { display: flex; flex-direction: column; gap: 7px; }
+  .pg-ctrl > label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-text-subtle); }
+  .pg-ctrl .sg-seg { flex-wrap: wrap; }
+  .panel { background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); padding: 24px; }
+  .nav-grid { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .pg { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="o-table">
+<div class="sg-shell">
+  <aside class="sg-sidebar"></aside>
+  <div class="sg-main">
+    <header class="sg-topbar">
+      <span class="sg-crumb"><b>Organisms</b></span>
+      <div class="sg-controls"></div>
+    </header>
+
+    <main class="sg-content">
+      <div class="sg-page-head">
+        <div class="eyebrow">Phase 4 · Organisms</div>
+        <h1>Organisms</h1>
+        <p>Larger assemblies that combine atoms and molecules into product-ready structures — feedback, data, and the navigation shell of the Vendor Panel itself.</p>
+      </div>
+
+      <!-- ALERT -->
+      <section class="sg-section" id="alert">
+        <div class="sg-section-head"><h2>Alert</h2><span class="count">3 styles · 5 types</span></div>
+        <p class="desc">Linear (white card), Light (tinted) and Filled (solid) treatments across Information, Success, Caution, Error and the Brand “AI” variant. Dismissible; action sits bottom or right.</p>
+        <div id="alert-playground"></div>
+        <div id="alert-specimens" style="margin-top:36px;display:grid;gap:8px"></div>
+      </section>
+
+      <!-- TABLE -->
+      <section class="sg-section" id="table">
+        <div class="sg-section-head"><h2>Table</h2><span class="count">Sortable · selectable</span></div>
+        <p class="desc">Sticky header tokens, hairline row dividers, hover and selected row states. Click a column header to sort, tick rows to select (selected rows use <code>state/selected-overlay</code>). Status uses the Badge atom.</p>
+        <div id="table-demo"></div>
+      </section>
+
+      <!-- NAVIGATION -->
+      <section class="sg-section" id="nav">
+        <div class="sg-section-head"><h2>Navigation</h2><span class="count">Rail 80px · Header 64px</span></div>
+        <p class="desc">The collapsed icon rail (active item highlighted, badge counts) and the header bar (title, search, notifications, avatar). Click rail items to switch the active section.</p>
+        <h3 class="sg-subhead">Rail &amp; header</h3>
+        <div class="nav-grid">
+          <div id="nav-rail" style="display:flex;justify-content:center"></div>
+          <div id="nav-header"></div>
+        </div>
+        <h3 class="sg-subhead" style="margin-top:32px">Assembled app shell</h3>
+        <div id="nav-shell"></div>
+        <h3 class="sg-subhead" style="margin-top:32px">Expanded rail</h3>
+        <p class="desc">The 240px expanded state with labels — click the collapse arrow to toggle back to the icon rail.</p>
+        <div id="nav-expanded"></div>
+
+        <h3 class="sg-subhead" style="margin-top:32px">Header navigation</h3>
+        <p class="desc">Source component with <b>Desktop (80px) / Tablet (64px) / Mobile (56px)</b> variants — title + description (left), action button + avatar (right); hamburger appears on tablet/mobile. Toggle the <b>Avatar</b>, <b>Action button</b> and <b>Description</b> properties; the layout reflows with no empty gaps.</p>
+        <div id="headernav-demo"></div>
+      </section>
+
+      <!-- MODAL & UPLOAD -->
+      <section class="sg-section" id="modal">
+        <div class="sg-section-head"><h2>Modal &amp; Upload</h2><span class="count">Overlay · dropzone</span></div>
+        <p class="desc">A dialog on a scrim (<code>z-index/modal</code>, <code>effect/modal</code>, <code>radius/modal</code>) — click to open, Esc-equivalent by clicking the scrim. Below, the upload dropzone with uploading / done / error file rows.</p>
+        <h3 class="sg-subhead">Modal dialog</h3>
+        <div id="modal-demo" style="display:flex;flex-direction:column;gap:16px"></div>
+        <h3 class="sg-subhead" style="margin-top:28px">Upload</h3>
+        <p class="desc">Uploader in <b>vertical</b> &amp; <b>horizontal</b> layouts, <b>single</b> &amp; <b>multiple</b> files, with Default / Filled / Uploading states, the Featured Icon (Image/File) and Upload Item rows (progress + % + size).</p>
+        <div id="upload-demo"></div>
+      </section>
+
+      <!-- DATE PICKER -->
+      <section class="sg-section" id="datepicker">
+        <div class="sg-section-head"><h2>Date picker</h2><span class="count">Calendar · range</span></div>
+        <p class="desc">Month grid with today (neutral ring), selected endpoints (<code>gray-900</code> solid), in-range fill (<code>gray-50</code>) and green event dots. Single-select and range demos.</p>
+        <div id="datepicker-demo"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="organisms.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#7d00d4">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#7d00d4"/>
+    <rect x="360" y="300" width="480" height="200" rx="28" fill="#ffffff"/>
+    <rect x="400" y="345" width="200" height="22" rx="11" fill="#7d00d4"/>
+    <rect x="400" y="388" width="320" height="16" rx="8" fill="#cc80ff"/>
+    <rect x="400" y="430" width="140" height="40" rx="12" fill="#f5ebfc"/>
+    <circle cx="770" cy="400" r="26" fill="#9900ff"/>
+  </svg>
+</template>
+</body>
+</html>

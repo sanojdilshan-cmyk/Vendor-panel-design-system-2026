@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundations · Vendor Panel Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="colors">
+<div class="sg-shell">
+  <aside class="sg-sidebar"></aside>
+  <div class="sg-main">
+    <header class="sg-topbar">
+      <span class="sg-crumb"><b>Foundations</b></span>
+      <div class="sg-controls"></div>
+    </header>
+
+    <main class="sg-content">
+      <div class="sg-page-head">
+        <div class="eyebrow">Phase 1 · Foundations</div>
+        <h1>Foundations</h1>
+        <p>The primitive and semantic layer the entire system stands on. Click any swatch or token name to copy its CSS variable. Switch <b>Font</b>, <b>Breakpoint</b> and <b>Theme</b> in the top bar to watch the token chain resolve live.</p>
+      </div>
+
+      <!-- COLOR -->
+      <section class="sg-section" id="colors">
+        <div class="sg-section-head"><h2>Color</h2><span class="count">61 primitives · 102 semantics</span></div>
+        <p class="desc">Brand purple anchors the palette; gray carries structure; green / amber / red / blue / caution signal status. Primitives are raw — always bind components to the semantic role below them.</p>
+        <h3 class="sg-subhead" style="font-size:14px;color:var(--color-brand-500)">Primitives</h3>
+        <div id="prim-colors"></div>
+        <h3 class="sg-subhead" style="font-size:14px;color:var(--color-brand-500);margin-top:40px">Semantics</h3>
+        <p class="desc" style="margin-bottom:18px">Purpose-based roles. Each aliases a primitive (shown beneath) and is what you actually apply to UI.</p>
+        <div id="sem-colors"></div>
+      </section>
+
+      <!-- TYPOGRAPHY -->
+      <section class="sg-section" id="typography">
+        <div class="sg-section-head"><h2>Typography</h2><span class="count">3 families · 21 sizes</span></div>
+        <p class="desc">Montserrat carries both UI and headings today; JetBrains Mono is reserved for code. The full scale below renders from <code style="font-family:var(--font-family-mono)">--font-family-body</code> — flip the Font toggle to preview the Inter migration.</p>
+        <div class="sg-card-row" style="margin-bottom:8px">
+          <div class="sg-info-card"><h5>Body / UI</h5><div style="font-size:28px;font-weight:600">Montserrat</div><div class="kv" style="margin-top:8px"><span>token</span><b>font/family/body</b></div></div>
+          <div class="sg-info-card"><h5>Headings</h5><div style="font-family:var(--font-family-heading);font-size:28px;font-weight:700">Montserrat</div><div class="kv" style="margin-top:8px"><span>token</span><b>font/family/heading</b></div></div>
+          <div class="sg-info-card"><h5>Code</h5><div style="font-family:var(--font-family-mono);font-size:24px;font-weight:500">JetBrains</div><div class="kv" style="margin-top:8px"><span>token</span><b>font/family/mono</b></div></div>
+        </div>
+        <div id="type-specimens" style="margin-top:24px"></div>
+        <div class="sg-callout">
+          <span class="ico">⚑</span>
+          <div><b>Current font: Montserrat.</b> Planned: Inter — migration requires one token change (<code>font/family/body</code>). All components update automatically.</div>
+        </div>
+      </section>
+
+      <!-- SPACING -->
+      <section class="sg-section" id="spacing">
+        <div class="sg-section-head"><h2>Spacing</h2><span class="count">4px base unit</span></div>
+        <p class="desc">A 4px-based scale. Semantic spacing groups (gap, stack, inline, padding, margin) alias the raw scale by intent — never put a raw <code>spacing/N</code> on a component.</p>
+        <h3 class="sg-subhead">Base scale</h3>
+        <div id="space-scale"></div>
+        <h3 class="sg-subhead" style="margin-top:36px;font-size:14px;color:var(--color-brand-500)">Semantic spacing</h3>
+        <div id="space-sem"></div>
+        <h3 class="sg-subhead" style="margin-top:36px">Responsive tokens</h3>
+        <p class="desc">These tokens resolve to different values per breakpoint — the active mode is highlighted. Switch <b>Breakpoint</b> in the top bar.</p>
+        <div id="space-resp"></div>
+      </section>
+
+      <!-- RADIUS & BORDER -->
+      <section class="sg-section" id="radius">
+        <div class="sg-section-head"><h2>Radius &amp; Border</h2><span class="count">10 radii · 9 borders</span></div>
+        <p class="desc">Components reference named semantic radii (<code>radius/button</code>, <code>radius/card</code>) rather than the numeric scale, so corner language stays consistent.</p>
+        <h3 class="sg-subhead">Radius scale</h3>
+        <div class="sg-spec-grid" id="radius-scale"></div>
+        <h3 class="sg-subhead" style="margin-top:36px;font-size:14px;color:var(--color-brand-500)">Semantic radius</h3>
+        <div class="sg-spec-grid" id="radius-sem"></div>
+        <h3 class="sg-subhead" style="margin-top:36px">Border widths</h3>
+        <div id="border-widths"></div>
+      </section>
+
+      <!-- ELEVATION -->
+      <section class="sg-section" id="elevation">
+        <div class="sg-section-head"><h2>Elevation</h2><span class="count">7 shadows · 7 effects</span></div>
+        <p class="desc">A single soft shadow ramp. Cards use a bespoke 2-layer hairline shadow; everything else maps to the ramp through semantic effect styles.</p>
+        <h3 class="sg-subhead">Shadow ramp</h3>
+        <div class="sg-shadow-grid" id="shadow-grid"></div>
+        <h3 class="sg-subhead" style="margin-top:36px;font-size:14px;color:var(--color-brand-500)">Effect styles</h3>
+        <div id="effect-styles"></div>
+      </section>
+
+      <!-- GRID & LAYOUT -->
+      <section class="sg-section" id="grid">
+        <div class="sg-section-head"><h2>Grid &amp; Layout</h2><span class="count">3 breakpoints</span></div>
+        <p class="desc">A 4 / 8 / 12-column responsive grid and the fixed layout measurements for the vendor shell.</p>
+        <h3 class="sg-subhead">Breakpoints &amp; grid</h3>
+        <div class="sg-card-row" id="bp-cards"></div>
+        <h3 class="sg-subhead" style="margin-top:36px">Layout tokens</h3>
+        <div id="layout-tokens"></div>
+      </section>
+
+      <!-- MOTION & Z-INDEX -->
+      <section class="sg-section" id="motion">
+        <div class="sg-section-head"><h2>Motion &amp; Z-index</h2><span class="count">8 durations · 8 layers</span></div>
+        <p class="desc">Durations express intent (instant feedback → page transitions). Z-index is a fixed ladder so overlays never fight.</p>
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start">
+          <div><h3 class="sg-subhead" style="margin-top:0">Motion durations</h3><div id="motion-dur"></div></div>
+          <div><h3 class="sg-subhead" style="margin-top:0">Z-index ladder</h3><div id="z-index"></div></div>
+        </div>
+      </section>
+
+      <!-- USING TOKENS -->
+      <section class="sg-section" id="usage">
+        <div class="sg-section-head"><h2>Using the tokens</h2></div>
+        <p class="desc">Tokens ship as CSS custom properties (<code>tokens.css</code>) and a portable JSON tree (<code>tokens.json</code>). Reference the semantic layer in your styles:</p>
+        <div class="sg-code" data-raw=".btn-primary {
+  background: var(--color-surface-primary);
+  color: var(--color-text-on-primary);
+  border-radius: var(--radius-button);
+  padding: var(--button-padding-md-y) var(--button-padding-md-x);
+  box-shadow: var(--effect-card);
+  transition: background var(--motion-duration-fast);
+}">
+          <button class="copy">Copy</button>
+<span class="tok-p">.btn-primary</span> {
+  <span class="tok-c">background</span>: <span class="tok-v">var(--color-surface-primary)</span>;
+  <span class="tok-c">color</span>: <span class="tok-v">var(--color-text-on-primary)</span>;
+  <span class="tok-c">border-radius</span>: <span class="tok-v">var(--radius-button)</span>;
+  <span class="tok-c">padding</span>: <span class="tok-v">var(--button-padding-md-y) var(--button-padding-md-x)</span>;
+  <span class="tok-c">box-shadow</span>: <span class="tok-v">var(--effect-card)</span>;
+  <span class="tok-c">transition</span>: background <span class="tok-v">var(--motion-duration-fast)</span>;
+}
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="foundations.js"></script>
+</body>
+</html>

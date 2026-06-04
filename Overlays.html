@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overlays · Vendor Panel Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="atoms.css">
+<link rel="stylesheet" href="molecules.css">
+<link rel="stylesheet" href="overlays.css">
+<style>
+  .ov-ctrls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 18px; }
+  .ov-ctrls .pg-ctrl { display: flex; flex-direction: column; gap: 7px; }
+  .ov-ctrls .pg-ctrl > label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-text-subtle); }
+  .ov-ctrls .sg-seg { flex-wrap: wrap; }
+  .ov-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .ov-panel { background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); padding: 24px; min-height: 160px; }
+  @media (max-width: 820px) { .ov-two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="ov">
+<div class="sg-shell">
+  <aside class="sg-sidebar"></aside>
+  <div class="sg-main">
+    <header class="sg-topbar">
+      <span class="sg-crumb"><b>Overlays</b></span>
+      <div class="sg-controls"></div>
+    </header>
+
+    <main class="sg-content">
+      <div class="sg-page-head">
+        <div class="eyebrow">Organisms · Overlay system</div>
+        <h1>Overlays</h1>
+        <p>The complete overlay family. <b>Modal</b> and <b>Drawer</b> are recreated to the source spec (XS / SM / MD / LG, left &amp; center headers); popover, menus, action sheet and command menu extend the same scrim + token language. Every launcher is live.</p>
+      </div>
+
+      <!-- MODAL -->
+      <section class="sg-section" id="modal">
+        <div class="sg-section-head"><h2>Modal</h2><span class="count">4 sizes · 2 headers · 3 types</span></div>
+        <p class="desc">Centered dialog. XS 390 / SM 466 / MD 660 / LG 800px, radius 8px (<code>effect/modal</code> shadow). Standard (form), Confirmation, and Alert presets. Pick options, then open.</p>
+        <div id="ov-modal">
+          <div class="ov-ctrls" id="ov-modal-ctrls"></div>
+          <div class="ov-host"><span class="ov-hint">Modal renders here</span></div>
+        </div>
+      </section>
+
+      <!-- DRAWER -->
+      <section class="sg-section" id="drawer">
+        <div class="sg-section-head"><h2>Drawer</h2><span class="count">Right · Left · Bottom</span></div>
+        <p class="desc">Edge-anchored full-height side panel — source widths <b>XS 390 · SM 660 · MD 800 · LG 1070px</b> — plus left and bottom directions. Switch <b>Size</b> while open to resize live.</p>
+        <div id="ov-drawer">
+          <div class="ov-ctrls" id="ov-drawer-launch"></div>
+          <div class="ov-host"><span class="ov-hint">Drawer renders here</span></div>
+        </div>
+      </section>
+
+      <!-- POPOVER + DROPDOWN -->
+      <section class="sg-section" id="popover">
+        <div class="sg-section-head"><h2>Popover &amp; Dropdown menu</h2></div>
+        <p class="desc">Lightweight anchored surfaces — an informational popover with arrow, and an action dropdown menu with keyboard hints and a destructive item.</p>
+        <div class="ov-two">
+          <div><h3 class="sg-subhead" style="margin-top:0">Popover</h3><div class="ov-panel" id="ov-popover"></div></div>
+          <div><h3 class="sg-subhead" style="margin-top:0">Dropdown menu</h3><div class="ov-panel" id="ov-dropdown"></div></div>
+        </div>
+      </section>
+
+      <!-- CONTEXT + ACTION SHEET -->
+      <section class="sg-section" id="context">
+        <div class="sg-section-head"><h2>Context menu &amp; Action sheet</h2></div>
+        <p class="desc">Right-click context menu (free-positioned) and the mobile bottom action sheet.</p>
+        <div class="ov-two">
+          <div><h3 class="sg-subhead" style="margin-top:0">Context menu</h3><div class="ov-panel" id="ov-context"></div></div>
+          <div><h3 class="sg-subhead" style="margin-top:0">Action sheet</h3><div class="ov-panel" id="ov-sheet" style="display:grid;place-items:center"></div></div>
+        </div>
+      </section>
+
+      <!-- COMMAND MENU -->
+      <section class="sg-section" id="command">
+        <div class="sg-section-head"><h2>Command menu</h2></div>
+        <p class="desc">Spotlight-style command palette — search field, selectable results and keyboard shortcuts. Built on the modal scrim.</p>
+        <div id="ov-command">
+          <div class="ov-ctrls" id="ov-command-launch"></div>
+          <div class="ov-host"><span class="ov-hint">Command menu renders here</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="overlays.js"></script>
+</body>
+</html>

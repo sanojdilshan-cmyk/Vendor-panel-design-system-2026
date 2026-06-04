@@ -1,0 +1,57 @@
+/* ============================================================================
+   CHARTS — card frame, hatch pattern, legend, heatmap, treemap
+   Data-driven SVG charts are generated in charts.js
+   ============================================================================ */
+.vp-chart-card {
+  background: var(--color-surface-default);
+  border: var(--border-default) solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  padding: var(--card-padding-header-x);
+  box-shadow: var(--effect-card);
+}
+.vp-chart-card .ch-title { font-family: var(--font-family-heading); font-size: var(--font-size-heading-sm); font-weight: var(--font-weight-bold); color: var(--color-text-default); margin-bottom: var(--spacing-1); }
+.vp-chart-card .ch-sub { font-size: var(--font-size-body-sm); color: var(--color-text-subtle); margin-bottom: var(--spacing-4); }
+.vp-chart-card svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.vp-chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-5); }
+@media (max-width: 860px) { .vp-chart-grid { grid-template-columns: 1fr; } }
+
+/* axis + gridline shared styling (applied to SVG text/line) */
+.ch-axis { font-family: var(--font-family-body); font-size: 12px; fill: var(--color-text-subtle); }
+.ch-grid { stroke: var(--color-border-divider); stroke-width: 1; }
+
+/* legend */
+.ch-legend { display: flex; flex-wrap: wrap; gap: var(--spacing-4); margin-top: var(--spacing-4); justify-content: center; }
+.ch-legend .item { display: inline-flex; align-items: center; gap: var(--spacing-2); font-size: var(--font-size-12); color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+.ch-legend .sw { width: 12px; height: 12px; border-radius: var(--radius-xs); }
+
+/* tooltip bubble (reused across charts) */
+.ch-tip {
+  position: absolute; transform: translate(-50%, -110%); z-index: var(--z-index-tooltip);
+  background: var(--color-surface-overlay); color: #fff; border-radius: var(--radius-md);
+  padding: 8px 12px; font-size: 12px; line-height: 1.35; white-space: nowrap; pointer-events: none;
+  box-shadow: var(--effect-popover); opacity: 0; transition: opacity var(--motion-duration-fast);
+}
+.ch-tip b { display: block; font-weight: var(--font-weight-semibold); font-size: 13px; }
+.ch-tip .lbl { color: var(--color-gray-400); font-weight: var(--font-weight-regular); }
+.ch-tip::after { content: ""; position: absolute; top: 100%; left: 50%; width: 8px; height: 8px; background: var(--color-surface-overlay); transform: translate(-50%, -50%) rotate(45deg); }
+
+/* ---- HEATMAP ---- */
+.vp-heatmap { display: grid; gap: 6px; }
+.vp-heatmap .hm-row { display: grid; grid-template-columns: 44px repeat(var(--cols), 1fr); gap: 6px; align-items: center; }
+.vp-heatmap .hm-cell { height: 34px; border-radius: var(--radius-md); transition: transform var(--motion-duration-fast); cursor: pointer; }
+.vp-heatmap .hm-cell:hover { transform: scale(1.08); box-shadow: var(--shadow-sm); }
+.vp-heatmap .hm-label { font-size: 12px; color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+.vp-heatmap .hm-col-label { font-size: 11px; color: var(--color-text-subtle); text-align: center; }
+.vp-heatmap-legend { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 12px; color: var(--color-text-subtle); }
+.vp-heatmap-legend .scale { width: 22px; height: 14px; border-radius: var(--radius-xs); }
+
+/* ---- TREEMAP ---- */
+.vp-treemap { display: flex; gap: 6px; height: 280px; }
+.vp-treemap .tm-col { display: flex; flex-direction: column; gap: 6px; }
+.vp-treemap .tm-tile {
+  border-radius: var(--radius-lg); padding: 14px 16px; display: flex; flex-direction: column;
+  justify-content: flex-start; overflow: hidden; position: relative;
+}
+.vp-treemap .tm-tile .tm-name { font-weight: var(--font-weight-semibold); font-size: var(--font-size-14); }
+.vp-treemap .tm-tile .tm-val { font-size: var(--font-size-12); opacity: 0.8; margin-top: 2px; }

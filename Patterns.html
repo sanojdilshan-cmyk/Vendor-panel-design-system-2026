@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patterns · Vendor Panel Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="atoms.css">
+<link rel="stylesheet" href="molecules.css">
+<style>
+  .state-panel { background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); box-shadow: var(--effect-card); overflow: hidden; }
+  .state-panel .sp-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; border-bottom: 1px solid var(--color-border-divider); }
+  .state-panel .sp-head h4 { font-family: var(--font-family-heading); font-size: 16px; font-weight: 700; }
+  .state-panel .sp-body { padding: 40px 24px; min-height: 320px; display: grid; place-items: center; }
+  .vp-empty { text-align: center; max-width: 380px; }
+  .vp-empty .em-ic { width: 64px; height: 64px; border-radius: var(--radius-xl); background: var(--color-surface-secondary); color: var(--color-icon-primary); display: grid; place-items: center; margin: 0 auto 18px; }
+  .vp-empty.error .em-ic { background: var(--color-surface-danger); color: var(--color-icon-danger); }
+  .vp-empty .em-ic svg { width: 30px; height: 30px; }
+  .vp-empty h3 { font-family: var(--font-family-heading); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .vp-empty p { font-size: 14px; line-height: 1.6; color: var(--color-text-muted); margin-bottom: 20px; }
+  .vp-empty .actions { display: flex; gap: 12px; justify-content: center; }
+  .load-wrap { width: 100%; max-width: 720px; }
+  .load-wrap .vp-skel-card { box-shadow: none; }
+</style>
+</head>
+<body data-page="p-empty">
+<div class="sg-shell">
+  <aside class="sg-sidebar"></aside>
+  <div class="sg-main">
+    <header class="sg-topbar">
+      <span class="sg-crumb"><b>Patterns</b></span>
+      <div class="sg-controls"></div>
+    </header>
+
+    <main class="sg-content">
+      <div class="sg-page-head">
+        <div class="eyebrow">Templates · UX States</div>
+        <h1>UX state patterns</h1>
+        <p>The three states every data surface needs — loading, empty and error — composed from the system’s atoms (skeletons, buttons, icons) and tokens. Toggle between them below.</p>
+      </div>
+
+      <section class="sg-section" id="states">
+        <div class="sg-section-head"><h2>Transactions panel</h2><span class="count">Loading · Empty · Error</span></div>
+        <div class="vp-segment" id="state-toggle" style="margin-bottom:20px">
+          <button class="is-active" data-state="loading">Loading</button>
+          <button data-state="empty">Empty</button>
+          <button data-state="error">Error</button>
+        </div>
+
+        <div class="state-panel">
+          <div class="sp-head">
+            <h4>Recent transactions</h4>
+            <span class="vp-badge vp-badge--light vp-badge--circular vp-badge--xs vp-bc-secondary">This week</span>
+          </div>
+          <div class="sp-body" id="state-body"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+<script>
+(function () {
+  const E = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+  const body = document.getElementById('state-body');
+  const I = {
+    inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.5h13L22 12v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6z"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  };
+  function loading() {
+    const w = E('div', 'load-wrap');
+    for (let i = 0; i < 4; i++) {
+      const r = E('div', 'vp-skel-card'); r.style.marginBottom = '10px';
+      const row = E('div', 'vp-skel-row');
+      row.innerHTML = '<div class="vp-skel vp-skel--avatar"></div><div class="grow"><div class="vp-skel vp-skel--title" style="width:40%"></div><div class="vp-skel vp-skel--text" style="width:25%"></div></div><div class="vp-skel vp-skel--text" style="width:70px"></div>';
+      r.appendChild(row); w.appendChild(r);
+    }
+    return w;
+  }
+  function empty() {
+    const e = E('div', 'vp-empty');
+    e.innerHTML = `<div class="em-ic">${I.inbox}</div><h3>No transactions yet</h3><p>Once customers start paying through your Vendor Panel QR codes, their transactions will appear here in real time.</p><div class="actions"><button class="vp-btn vp-btn--solid vp-btn--md vp-c-primary">Generate QR codes</button><button class="vp-btn vp-btn--outlined vp-btn--md vp-c-secondary">Learn more</button></div>`;
+    return e;
+  }
+  function error() {
+    const e = E('div', 'vp-empty error');
+    e.innerHTML = `<div class="em-ic">${I.alert}</div><h3>Couldn’t load transactions</h3><p>Something went wrong on our end. Check your connection and try again — your data is safe.</p><div class="actions"><button class="vp-btn vp-btn--solid vp-btn--md vp-c-primary">Try again</button><button class="vp-btn vp-btn--text vp-btn--md vp-c-secondary">Contact support</button></div>`;
+    return e;
+  }
+  const REND = { loading, empty, error };
+  function show(s) { body.innerHTML = ''; body.appendChild(REND[s]()); }
+  document.getElementById('state-toggle').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#state-toggle button').forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active'); show(b.dataset.state);
+  });
+  show('loading');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Panel Design System · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<style>
+  /* ---- introduction page ---- */
+  .home-hero { padding: 56px 48px 8px; max-width: 1120px; }
+  .home-hero .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--color-brand-500); margin-bottom: 16px; }
+  .home-hero h1 { font-family: var(--font-family-heading); font-size: 56px; font-weight: 700; letter-spacing: -1.6px; line-height: 1.04; max-width: 760px; }
+  .home-hero h1 em { font-style: normal; color: var(--color-brand-500); }
+  .home-hero p { margin-top: 20px; font-size: 18px; line-height: 1.6; color: var(--color-text-muted); max-width: 620px; }
+  .home-stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; }
+  .home-stat .n { font-family: var(--font-family-heading); font-size: 34px; font-weight: 700; letter-spacing: -0.8px; }
+  .home-stat .l { font-size: 12.5px; color: var(--color-text-subtle); font-weight: 500; margin-top: 2px; }
+
+  .home-arch { margin: 56px 48px; max-width: 1120px; }
+  .arch-chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; margin-top: 24px; }
+  .arch-node { background: #fff; border: 1px solid var(--color-border-default); border-radius: var(--radius-card); padding: 22px 22px 20px; }
+  .arch-node .tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--color-text-subtle); }
+  .arch-node h3 { font-family: var(--font-family-heading); font-size: 19px; font-weight: 700; margin: 8px 0 4px; }
+  .arch-node .cnt { font-size: 12px; color: var(--color-brand-500); font-weight: 600; }
+  .arch-node p { font-size: 12.5px; color: var(--color-text-muted); line-height: 1.55; margin-top: 12px; }
+  .arch-node code { font-family: var(--font-family-mono); font-size: 11px; color: var(--color-text-default); background: var(--color-gray-100); padding: 1px 6px; border-radius: var(--radius-xs); }
+  .arch-arrow { display: grid; place-items: center; color: var(--color-brand-300); font-size: 22px; padding: 0 14px; }
+
+  .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 16px; margin: 24px 48px 80px; max-width: 1120px; }
+  .home-link { display: block; text-decoration: none; background: #fff; border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); padding: 20px; transition: transform var(--motion-duration-fast), box-shadow var(--motion-duration-fast); }
+  .home-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .home-link .ico { width: 40px; height: 40px; border-radius: var(--radius-md); display: grid; place-items: center; margin-bottom: 14px; }
+  .home-link h4 { font-size: 15px; font-weight: 700; color: var(--color-text-default); }
+  .home-link p { font-size: 12.5px; color: var(--color-text-subtle); margin-top: 4px; line-height: 1.5; }
+  .home-link.soon { opacity: 0.6; }
+  .home-link .badge { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--color-text-subtle); background: var(--color-gray-100); padding: 2px 7px; border-radius: var(--radius-full); margin-top: 10px; }
+</style>
+</head>
+<body data-page="index">
+<div class="sg-shell">
+  <aside class="sg-sidebar"></aside>
+  <div class="sg-main">
+    <header class="sg-topbar">
+      <span class="sg-crumb"><b>Introduction</b></span>
+      <div class="sg-controls"></div>
+    </header>
+
+    <section class="home-hero">
+      <div class="eyebrow">Vendor Panel · Design System 2026</div>
+      <h1>One token chain.<br><em>Every</em> surface, in sync.</h1>
+      <p>A fully tokenised system for the Vendor Panel — 517 tokens flowing from raw primitives through purpose-based semantics into component overrides, recreated as live CSS variables and a portable JSON export.</p>
+      <div class="home-stats">
+        <div class="home-stat"><div class="n">517</div><div class="l">Design tokens</div></div>
+        <div class="home-stat"><div class="n">61</div><div class="l">Color primitives</div></div>
+        <div class="home-stat"><div class="n">3</div><div class="l">Responsive modes</div></div>
+        <div class="home-stat"><div class="n">50+</div><div class="l">Component sets</div></div>
+      </div>
+    </section>
+
+    <section class="home-arch">
+      <div class="sg-section-head"><h2>Token architecture</h2></div>
+      <p class="desc">Every semantic aliases a primitive. Every component token aliases a semantic. Nothing hardcodes a raw value past the first tier — so a single edit cascades through the whole system.</p>
+      <div class="arch-chain">
+        <div class="arch-node">
+          <div class="tag">Tier 1</div><h3>Primitives</h3><div class="cnt">158 tokens · 1 mode</div>
+          <p>Raw values — the only place hex, px and ms literals live. <code>color/brand/500 = #7d00d4</code></p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="tag">Tier 2</div><h3>Semantics</h3><div class="cnt">285 tokens · 3 modes</div>
+          <p>Purpose-based aliases. <code>surface/primary → brand/500</code>. Resolve per breakpoint.</p>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node">
+          <div class="tag">Tier 3</div><h3>Components</h3><div class="cnt">57 tokens · 3 modes</div>
+          <p>Component-scoped overrides. <code>button/padding/md-x → spacing/5</code>, responsive.</p>
+        </div>
+      </div>
+      <div class="sg-callout brand">
+        <span class="ico">◆</span>
+        <div><b>Font migration is one flip.</b> The whole system renders in Montserrat today. Switching <code>font/family/body</code> &amp; <code>heading</code> to Inter re-renders every specimen — try the <b>Font</b> toggle in the top bar.</div>
+      </div>
+    </section>
+
+    <div class="home-grid">
+      <a class="home-link" href="Foundations.html#colors">
+        <div class="ico" style="background:var(--color-surface-secondary);color:var(--color-brand-500)">●</div>
+        <h4>Foundations</h4><p>Color, type, spacing, radius, elevation, grid &amp; motion.</p>
+        <span class="badge" style="color:var(--color-green-700);background:var(--color-green-50)">Ready</span>
+      </a>
+      <a class="home-link" href="Atoms.html#button"><div class="ico" style="background:var(--color-surface-secondary);color:var(--color-brand-500)">◧</div><h4>Atoms</h4><p>Button, badge, avatar, form controls.</p><span class="badge" style="color:var(--color-green-700);background:var(--color-green-50)">Ready</span></a>
+      <a class="home-link" href="Molecules.html#input"><div class="ico" style="background:var(--color-surface-secondary);color:var(--color-brand-500)">▦</div><h4>Molecules</h4><p>Input, select, tabs, tooltip, pagination.</p><span class="badge" style="color:var(--color-green-700);background:var(--color-green-50)">Ready</span></a>
+      <a class="home-link" href="Organisms.html#table"><div class="ico" style="background:var(--color-surface-secondary);color:var(--color-brand-500)">▤</div><h4>Organisms</h4><p>Table, alert, nav, overlays, date picker.</p><span class="badge" style="color:var(--color-green-700);background:var(--color-green-50)">Ready</span></a>
+      <a class="home-link" href="Charts.html#charts"><div class="ico" style="background:var(--color-surface-secondary);color:var(--color-brand-500)">◈</div><h4>Charts &amp; Product</h4><p>Area, bar, pie, heatmap, KPI widgets.</p><span class="badge" style="color:var(--color-green-700);background:var(--color-green-50)">Ready</span></a>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* ============================================================================
+   BRAND — qlub logo (source: /Assets/Branding)
+   The logo is the "qlub" wordmark + a dotted facing-bracket mark.
+   Brand purple #7d00d4. Recolours via currentColor → light / dark variants.
+   Vector data in the .fig is fragmented per-glyph, so the wordmark is
+   reconstructed to match the source rendering (colour/proportion/mark exact).
+   ============================================================================ */
+.ql-logo { display: inline-flex; align-items: center; gap: 0.30em; color: var(--color-brand-500); line-height: 1; font-size: 44px; }
+.ql-logo .ql-wm { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1em; letter-spacing: -0.045em; line-height: 1; }
+.ql-logo .ql-mark { height: 0.46em; width: auto; flex: none; display: block; }
+.ql-logo--inverse { color: #fff; }
+.ql-logo--mono { color: var(--color-base-true-black); }
+
+/* ----- Brand Assets page layout (mirrors source /Assets/Branding) ----- */
+.vpb-variants-card {
+  display: inline-flex; flex-direction: column; gap: 0; align-items: stretch;
+  border: 1px dashed var(--color-brand-400); border-radius: var(--radius-sm);
+  padding: 20px; background: var(--color-surface-default);
+}
+.vpb-variants-card .row { padding: 8px 4px; }
+.vpb-variants-card .row + .row { margin-top: 12px; }
+
+.vpb-board { width: 100%; max-width: 760px; border-radius: var(--radius-2xl); overflow: hidden; box-shadow: var(--effect-card); }
+.vpb-board .b-top { background: var(--color-brand-500); height: 210px; display: grid; place-items: center; }
+.vpb-board .b-bottom { display: grid; grid-template-columns: 1fr 1fr; }
+.vpb-board .b-black { background: #000; height: 180px; display: grid; place-items: center; }
+.vpb-board .b-white { background: #fff; height: 180px; display: grid; place-items: center; }
+
+.vpb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 16px; }
+.vpb-card { background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); padding: 28px 22px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.vpb-card.dark { background: var(--color-gray-900); border-color: var(--color-gray-800); }
+.vpb-card .cap { font-size: 12px; color: var(--color-text-subtle); font-weight: 600; text-align: center; }
+.vpb-card.dark .cap { color: rgba(255,255,255,0.6); }
+
+.vpb-swatch-row { display: flex; gap: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border-divider); }
+.vpb-swatch-row .sw { flex: 1; height: 64px; display: grid; place-items: end center; padding-bottom: 6px; font-family: var(--font-family-mono); font-size: 10px; color: rgba(255,255,255,0.85); }
+
+.vpb-clear { display: grid; place-items: center; padding: 40px; background: var(--color-surface-subtle); border: 1px dashed var(--color-border-default); border-radius: var(--radius-lg); }
+.vpb-clear .box { outline: 1.5px dashed var(--color-brand-300); outline-offset: 22px; }
+
+.vpb-do { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vpb-do .item { border-radius: var(--radius-lg); padding: 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 130px; justify-content: center; }
+.vpb-do .item.do { background: var(--color-surface-success); border: 1px solid var(--color-green-100); }
+.vpb-do .item.dont { background: var(--color-surface-danger); border: 1px solid var(--color-red-100); }
+.vpb-do .lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.4px; }
+.vpb-do .item.do .lbl { color: var(--color-green-700); }
+.vpb-do .item.dont .lbl { color: var(--color-red-700); }
+
+/* size scale row */
+.vpb-sizes { display: flex; align-items: flex-end; gap: 36px; flex-wrap: wrap; }
+.vpb-sizes .spec-cell { gap: 12px; }

@@ -1,0 +1,79 @@
+/* ============================================================================
+   PRODUCT COMPONENTS — KPI / metric widgets · dashboard banner · info banner
+   ============================================================================ */
+.vp-kpi {
+  background: var(--color-surface-default); border: var(--border-default) solid var(--color-border-default);
+  border-radius: var(--radius-card); padding: var(--card-padding-header-x);
+  box-shadow: var(--effect-card); display: flex; flex-direction: column; gap: var(--spacing-3);
+}
+.vp-kpi .kpi-head { display: flex; align-items: center; gap: var(--spacing-2); }
+.vp-kpi .kpi-ic { width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--color-surface-subtle); display: grid; place-items: center; color: var(--color-icon-muted); flex: none; }
+.vp-kpi .kpi-ic svg { width: 20px; height: 20px; }
+.vp-kpi .kpi-title { font-size: var(--font-size-label-md); font-weight: var(--font-weight-semibold); color: var(--color-text-default); }
+.vp-kpi .kpi-sub { font-size: var(--font-size-12); color: var(--color-text-subtle); }
+.vp-kpi .kpi-spacer { flex: 1; }
+.vp-kpi .kpi-kebab { color: var(--color-icon-subtle); cursor: pointer; display: inline-flex; }
+.vp-kpi .kpi-kebab svg { width: 18px; height: 18px; }
+.vp-kpi .kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-3); }
+.vp-kpi .kpi-value { font-family: var(--font-family-body); font-weight: var(--font-weight-semibold); font-size: 32px; line-height: 1; color: var(--color-text-default); letter-spacing: -0.5px; white-space: nowrap; }
+.vp-kpi .kpi-value.lg { font-size: 40px; }
+.vp-kpi .kpi-delta { display: inline-flex; align-items: center; gap: 5px; font-size: var(--font-size-body-sm); font-weight: var(--font-weight-medium); margin-top: 8px; }
+.vp-kpi .kpi-delta .v { font-weight: var(--font-weight-semibold); }
+.vp-kpi .kpi-delta.up { color: var(--color-text-success); }
+.vp-kpi .kpi-delta.down { color: var(--color-text-danger); }
+.vp-kpi .kpi-delta .muted { color: var(--color-text-subtle); font-weight: var(--font-weight-regular); }
+.vp-kpi .kpi-delta .tic { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; }
+.vp-kpi .kpi-delta.up .tic { background: var(--color-surface-success); color: var(--color-text-success); }
+.vp-kpi .kpi-delta.down .tic { background: var(--color-surface-danger); color: var(--color-text-danger); }
+.vp-kpi .kpi-delta .tic svg { width: 11px; height: 11px; }
+.vp-kpi .spark { width: 110px; height: 46px; flex: none; }
+.vp-kpi .spark--wide { width: 100%; height: 48px; }
+
+/* dual progress widget */
+.vp-prog-row { display: flex; justify-content: space-between; font-size: var(--font-size-body-sm); margin-bottom: 6px; }
+.vp-prog-row .lbl { color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+.vp-prog-row .pct { color: var(--color-text-default); font-weight: var(--font-weight-semibold); }
+.vp-prog { height: 8px; border-radius: var(--radius-full); background: var(--color-surface-secondary); overflow: hidden; margin-bottom: var(--spacing-4); }
+.vp-prog .fill { height: 100%; border-radius: var(--radius-full); }
+.vp-prog.green { background: var(--color-surface-success); }
+
+/* dashboard banner (goal) */
+.vp-banner {
+  background: var(--color-surface-default); border: var(--border-default) solid var(--color-border-default);
+  border-radius: var(--radius-card); padding: var(--card-padding-header-x); box-shadow: var(--effect-card);
+}
+.vp-banner .bn-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-4); }
+.vp-banner .bn-title { font-family: var(--font-family-heading); font-size: var(--font-size-heading-sm); font-weight: var(--font-weight-bold); }
+.vp-banner .bn-meta { display: flex; align-items: center; gap: var(--spacing-2); font-size: var(--font-size-body-sm); color: var(--color-text-muted); margin-top: 4px; }
+.vp-banner .bn-meta b { color: var(--color-text-default); font-weight: var(--font-weight-semibold); }
+.vp-banner .bn-meta svg { width: 14px; height: 14px; color: var(--color-icon-subtle); }
+.vp-banner .bn-pill {
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: var(--radius-full);
+  border: var(--border-default) solid var(--color-border-success); color: var(--color-text-success);
+  font-size: var(--font-size-body-sm); font-weight: var(--font-weight-semibold); white-space: nowrap;
+}
+.vp-banner .bn-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin-top: var(--spacing-4); }
+.vp-banner .bn-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-md);
+  background: var(--color-surface-subtle); border: var(--border-default) solid var(--color-border-default);
+  font-size: var(--font-size-body-sm); font-weight: var(--font-weight-medium); color: var(--color-text-default);
+  cursor: pointer; transition: background var(--motion-duration-fast);
+}
+.vp-banner .bn-chip:hover { background: var(--color-surface-secondary); border-color: var(--color-border-secondary); color: var(--color-text-primary); }
+.vp-banner .bn-progress { height: 10px; border-radius: var(--radius-full); background: var(--color-surface-subtle); margin-top: var(--spacing-4); overflow: hidden; }
+.vp-banner .bn-progress .fill { height: 100%; border-radius: var(--radius-full); background: linear-gradient(90deg, var(--color-brand-400), var(--color-brand-600)); }
+
+/* info banner (promotional / contextual) */
+.vp-info-banner {
+  display: flex; align-items: center; gap: var(--spacing-4); padding: var(--spacing-5) var(--spacing-6);
+  border-radius: var(--radius-card); background: linear-gradient(120deg, var(--color-brand-600), var(--color-brand-400));
+  color: #fff; box-shadow: var(--effect-card); position: relative; overflow: hidden;
+}
+.vp-info-banner .ib-ic { width: 48px; height: 48px; border-radius: var(--radius-lg); background: rgba(255,255,255,0.18); display: grid; place-items: center; flex: none; }
+.vp-info-banner .ib-ic svg { width: 26px; height: 26px; }
+.vp-info-banner h4 { font-family: var(--font-family-heading); font-size: var(--font-size-heading-sm); font-weight: 700; }
+.vp-info-banner p { font-size: var(--font-size-body-sm); opacity: 0.9; margin-top: 2px; }
+.vp-info-banner .ib-spacer { flex: 1; }
+
+.vp-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-5); }
+@media (max-width: 860px) { .vp-kpi-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charts · Vendor Panel Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="charts.css">
+</head>
+<body data-page="c-charts">
+<div class="sg-shell">
+  <aside class="sg-sidebar"></aside>
+  <div class="sg-main">
+    <header class="sg-topbar">
+      <span class="sg-crumb"><b>Charts</b></span>
+      <div class="sg-controls"></div>
+    </header>
+
+    <main class="sg-content">
+      <div class="sg-page-head">
+        <div class="eyebrow">Phase 5 · Charts</div>
+        <h1>Charts</h1>
+        <p>The data-visualisation language: a purple ramp, diagonal-hatch bars with a solid highlight, soft gradient areas and rounded heat cells. Hover any chart for the dark token-styled tooltip.</p>
+      </div>
+
+      <section class="sg-section" id="charts">
+        <div class="sg-section-head"><h2>Specimens</h2><span class="count">7 chart types</span></div>
+        <p class="desc">Rendered as SVG/DOM bound to the brand palette. These are visual specimens — drop your data series in to use them.</p>
+
+        <div class="vp-chart-grid" style="margin-top:8px">
+          <div class="vp-chart-card">
+            <div class="ch-title">Revenue by items</div>
+            <div class="ch-sub">Top sellers this week · hover a bar</div>
+            <div data-chart="verticalBar"></div>
+          </div>
+          <div class="vp-chart-card">
+            <div class="ch-title">Revenue by category</div>
+            <div class="ch-sub">Horizontal comparison</div>
+            <div data-chart="horizontalBar"></div>
+          </div>
+          <div class="vp-chart-card">
+            <div class="ch-title">Hourly order volume</div>
+            <div class="ch-sub">Smoothed area · single series</div>
+            <div data-chart="areaChart"></div>
+          </div>
+          <div class="vp-chart-card">
+            <div class="ch-title">Satisfaction vs upsell</div>
+            <div class="ch-sub">Two-series line</div>
+            <div data-chart="lineChart"></div>
+          </div>
+          <div class="vp-chart-card">
+            <div class="ch-title">Orders by channel</div>
+            <div class="ch-sub">Donut · hover a segment</div>
+            <div data-chart="donut"></div>
+          </div>
+          <div class="vp-chart-card">
+            <div class="ch-title">Busy hours</div>
+            <div class="ch-sub">Heatmap · day × hour intensity</div>
+            <div data-chart="heatmap"></div>
+          </div>
+        </div>
+
+        <div class="vp-chart-card" style="margin-top:20px">
+          <div class="ch-title">Menu mix</div>
+          <div class="ch-sub">Treemap · revenue share by dish</div>
+          <div data-chart="treemap"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>

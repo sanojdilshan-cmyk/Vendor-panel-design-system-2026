@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Assets · Vendor Panel Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="atoms.css">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body data-page="brand">
+<div class="sg-shell">
+  <aside class="sg-sidebar"></aside>
+  <div class="sg-main">
+    <header class="sg-topbar">
+      <span class="sg-crumb"><b>Brand Assets</b></span>
+      <div class="sg-controls"></div>
+    </header>
+
+    <main class="sg-content">
+      <div class="sg-page-head">
+        <div class="eyebrow">Brand · Assets</div>
+        <h1>Brand assets</h1>
+        <p>The qlub brand logo as defined on the source <code>Branding</code> board — the “qlub” wordmark with its dotted bracket mark, in brand purple, on light and dark surfaces.</p>
+      </div>
+
+      <div class="sg-callout" style="margin-top:0">
+        <span class="ico">⚑</span>
+        <div>The wordmark is reconstructed to match the source rendering — colour (<code>#7d00d4</code>), proportions, mark and layout follow the Figma <code>Branding</code> frame. Drop in the official SVG to replace the type-set wordmark with the exact outlines.</div>
+      </div>
+
+      <!-- BRAND LOGO VARIANTS (source: dashed "Brand Logo" card) -->
+      <section class="sg-section" id="logo">
+        <div class="sg-section-head"><h2>Brand logo</h2><span class="count">Default · Inverse</span></div>
+        <p class="desc">The logo component’s two style variants — Default (brand purple) for light surfaces, Inverse (white) for dark.</p>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:stretch">
+          <div class="vpb-variants-card">
+            <div class="row"><span class="ql-logo" data-logo style="font-size:30px"></span></div>
+            <div class="row" style="background:var(--color-gray-900);border-radius:6px"><span class="ql-logo ql-logo--inverse" data-logo style="font-size:30px"></span></div>
+          </div>
+          <div class="vpb-card" style="flex:1;min-width:240px;justify-content:center">
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--color-text-muted);width:100%">
+              <div class="kv" style="display:flex;justify-content:space-between"><span>Style · Default</span><b style="font-family:var(--font-family-mono);color:var(--color-brand-600)">#7D00D4</b></div>
+              <div class="kv" style="display:flex;justify-content:space-between"><span>Style · Inverse</span><b style="font-family:var(--font-family-mono)">#FFFFFF</b></div>
+              <div class="kv" style="display:flex;justify-content:space-between"><span>Mark</span><b style="font-family:var(--font-family-mono)">12-dot bracket</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOWCASE BOARD (source: purple / black / white panels) -->
+      <section class="sg-section" id="surfaces">
+        <div class="sg-section-head"><h2>Logo on surfaces</h2></div>
+        <p class="desc">Approved logo/background pairings, mirroring the source brand board: white on purple, white on black, purple on white.</p>
+        <div class="vpb-board">
+          <div class="b-top"><span class="ql-logo ql-logo--inverse" data-logo style="font-size:46px"></span></div>
+          <div class="b-bottom">
+            <div class="b-black"><span class="ql-logo ql-logo--inverse" data-logo style="font-size:34px"></span></div>
+            <div class="b-white"><span class="ql-logo" data-logo style="font-size:34px"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIZES -->
+      <section class="sg-section" id="sizes">
+        <div class="sg-section-head"><h2>Logo sizes</h2><span class="count">min 96px wide</span></div>
+        <p class="desc">Scale the lockup as a unit. Minimum legible width is ~96px; below that the mark may be used alone.</p>
+        <div class="vpb-card" style="align-items:flex-start">
+          <div class="vpb-sizes">
+            <div class="spec-cell"><span class="ql-logo" data-logo style="font-size:24px"></span><span class="spec-lbl">24</span></div>
+            <div class="spec-cell"><span class="ql-logo" data-logo style="font-size:36px"></span><span class="spec-lbl">36</span></div>
+            <div class="spec-cell"><span class="ql-logo" data-logo style="font-size:48px"></span><span class="spec-lbl">48</span></div>
+            <div class="spec-cell"><span class="ql-logo" data-logo style="font-size:64px"></span><span class="spec-lbl">64</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAR SPACE -->
+      <section class="sg-section" id="clearspace">
+        <div class="sg-section-head"><h2>Clear space</h2></div>
+        <p class="desc">Keep clear space equal to the mark height on all sides; never crowd the logo.</p>
+        <div class="vpb-clear"><span class="ql-logo box" data-logo style="font-size:44px"></span></div>
+      </section>
+
+      <!-- COLOR + USAGE -->
+      <section class="sg-section" id="usage">
+        <div class="sg-section-head"><h2>Brand color &amp; usage</h2></div>
+        <div class="vpb-swatch-row" style="margin-bottom:24px">
+          <div class="sw" style="background:var(--color-brand-300)">brand/300</div>
+          <div class="sw" style="background:var(--color-brand-400)">brand/400</div>
+          <div class="sw" style="background:var(--color-brand-500)">brand/500</div>
+          <div class="sw" style="background:var(--color-brand-600)">brand/600</div>
+          <div class="sw" style="background:var(--color-brand-700)">brand/700</div>
+        </div>
+        <div class="vpb-do">
+          <div class="item do"><span class="ql-logo" data-logo style="font-size:34px"></span><span class="lbl">DO — brand purple on white</span></div>
+          <div class="item dont"><span class="ql-logo" data-logo style="font-size:34px;color:var(--color-green-500)"></span><span class="lbl">DON’T — recolor the logo</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+<script>
+  // qlub logo: wordmark + dotted facing-bracket mark (recolours via currentColor)
+  var QL_MARK = '<svg class="ql-mark" viewBox="0 0 46 44" fill="currentColor" aria-hidden="true">'
+    + '<circle cx="5" cy="5" r="3.6"/><circle cx="16" cy="5" r="3.6"/>'
+    + '<circle cx="5" cy="22" r="3.6"/>'
+    + '<circle cx="5" cy="39" r="3.6"/><circle cx="16" cy="39" r="3.6"/>'
+    + '<circle cx="41" cy="5" r="3.6"/><circle cx="30" cy="5" r="3.6"/>'
+    + '<circle cx="41" cy="22" r="3.6"/>'
+    + '<circle cx="41" cy="39" r="3.6"/><circle cx="30" cy="39" r="3.6"/>'
+    + '</svg>';
+  document.querySelectorAll('[data-logo]').forEach(function (el) {
+    el.innerHTML = '<span class="ql-wm">qlub</span>' + QL_MARK;
+  });
+</script>
+</body>
+</html>

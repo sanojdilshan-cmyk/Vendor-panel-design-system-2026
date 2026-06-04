@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atoms · Vendor Panel Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="atoms.css">
+<style>
+  /* playground */
+  .pg { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: stretch; }
+  .pg-stage {
+    display: grid; place-items: center; min-height: 200px; padding: 32px;
+    background: var(--color-surface-default); border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-card);
+    background-image: radial-gradient(var(--color-gray-200) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .pg-ctrls { display: flex; flex-direction: column; gap: 16px; padding: 22px; background: var(--color-surface-default); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); }
+  .pg-ctrl { display: flex; flex-direction: column; gap: 7px; }
+  .pg-ctrl > label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-text-subtle); }
+  .pg-ctrl .sg-seg { flex-wrap: wrap; }
+  /* specimens */
+  .spec-grid { display: grid; gap: 16px; align-items: center; }
+  .spec-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .spec-row.avatar-row { gap: 20px; }
+  .spec-row.form-row { gap: 28px; }
+  .spec-cell { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
+  .spec-lbl { font-size: 11px; color: var(--color-text-subtle); font-weight: 500; }
+  @media (max-width: 760px) { .pg { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="a-button">
+<div class="sg-shell">
+  <aside class="sg-sidebar"></aside>
+  <div class="sg-main">
+    <header class="sg-topbar">
+      <span class="sg-crumb"><b>Atoms</b></span>
+      <div class="sg-controls"></div>
+    </header>
+
+    <main class="sg-content">
+      <div class="sg-page-head">
+        <div class="eyebrow">Phase 2 · Atoms</div>
+        <h1>Atoms</h1>
+        <p>The smallest interactive building blocks — every dimension, color and radius bound to the foundation tokens. Drive the playgrounds, then copy production-ready markup. Try the <b>Breakpoint</b> toggle on a button: its horizontal padding is a responsive token.</p>
+      </div>
+
+      <!-- BUTTON -->
+      <section class="sg-section" id="button">
+        <div class="sg-section-head"><h2>Button</h2><span class="count">4 types · 3 sizes · 7 colors</span></div>
+        <p class="desc">Solid, Outlined, Text and Tonal styles across SM / MD / LG. Padding-x resolves from <code>button/padding/{size}-x</code> — a responsive token.</p>
+        <div id="btn-playground"></div>
+        <div id="btn-specimens" style="margin-top:36px"></div>
+      </section>
+
+      <!-- BADGE -->
+      <section class="sg-section" id="badge">
+        <div class="sg-section-head"><h2>Badge</h2><span class="count">3 styles · 2 shapes · 2 sizes · 6 colors</span></div>
+        <p class="desc">Status markers in two shapes — <b>Circular</b> (pill, <code>radius/full</code>) and <b>Rectangular</b> (<code>radius/md</code> 8px) — across Filled / Light / Outlined, XS (24px) &amp; MD (32px), with an optional leading dot.</p>
+        <div id="badge-playground"></div>
+        <div id="badge-specimens" style="margin-top:36px"></div>
+      </section>
+
+      <!-- AVATAR -->
+      <section class="sg-section" id="avatar">
+        <div class="sg-section-head"><h2>Avatar</h2><span class="count">4 sizes · round / roundrect</span></div>
+        <p class="desc">Initials or photo, in XS / SM / MD / LG. Round uses <code>radius/avatar</code>; roundrect steps the radius scale with size.</p>
+        <div id="avatar-specimens"></div>
+      </section>
+
+      <!-- FORM CONTROLS -->
+      <section class="sg-section" id="form">
+        <div class="sg-section-head"><h2>Form controls</h2><span class="count">Checkbox · Radio · Switch</span></div>
+        <p class="desc">Real, focusable inputs — click to toggle. Brand purple fills the selected state; focus shows the system focus ring.</p>
+        <h3 class="sg-subhead">Checkbox</h3>
+        <div id="checkbox-specimens"></div>
+        <h3 class="sg-subhead">Radio</h3>
+        <div id="radio-specimens"></div>
+        <h3 class="sg-subhead">Switch</h3>
+        <div id="switch-specimens"></div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="sg-section" id="progress">
+        <div class="sg-section-head"><h2>Progress</h2><span class="count">2 sizes · 0–100</span></div>
+        <p class="desc">Linear determinate bar — XS 6px / SM 8px, track radius <code>radius/lg</code> (12px). Supports a labelled variant for goals and onboarding.</p>
+        <div id="progress-specimens"></div>
+      </section>
+
+      <!-- SEPARATOR / SKELETON / ICON -->
+      <section class="sg-section" id="misc">
+        <div class="sg-section-head"><h2>Separator, Skeleton &amp; Icon slot</h2></div>
+        <p class="desc">Supporting atoms: dividers (horizontal / vertical / labelled), shimmer loaders for async content, and the icon-size scale.</p>
+        <h3 class="sg-subhead">Separator</h3>
+        <div id="separator-specimens"></div>
+        <h3 class="sg-subhead" style="margin-top:28px">Skeleton loaders</h3>
+        <div id="skeleton-specimens"></div>
+        <h3 class="sg-subhead" style="margin-top:28px">Icon slot · sizes</h3>
+        <div id="iconslot-specimens"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="atoms.js"></script>
+</body>
+</html>
