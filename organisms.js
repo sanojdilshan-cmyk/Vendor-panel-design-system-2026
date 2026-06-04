@@ -379,9 +379,8 @@
   }
 
   function boot() {
-    alertPlayground(); alertSpecimens(); tableDemo(); navigation();
-    expandedRail(); modalDemo(); uploadDemo(); datePicker();
-    headerNav();
+    alertPlayground(); alertSpecimens(); tableDemo();
+    modalDemo(); uploadDemo(); datePicker();
   }
 
   /* ===================== HEADER NAVIGATION ===================== */

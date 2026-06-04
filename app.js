@@ -40,7 +40,7 @@
     { group: 'Organisms', items: [
       { id: 'o-table', label: 'Table',      href: 'Organisms.html#table' },
       { id: 'o-alert', label: 'Alert',      href: 'Organisms.html#alert' },
-      { id: 'o-nav',   label: 'Navigation', href: 'Organisms.html#nav' },
+      { id: 'o-nav',   label: 'Navigation', href: 'Navigation.html#rail' },
       { id: 'ov',      label: 'Overlays',   href: 'Overlays.html#modal' },
       { id: 'o-modal', label: 'Upload',     href: 'Organisms.html#modal' },
       { id: 'o-date',  label: 'Date picker', href: 'Organisms.html#datepicker' },
